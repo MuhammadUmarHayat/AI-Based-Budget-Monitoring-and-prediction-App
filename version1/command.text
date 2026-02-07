@@ -1,0 +1,7 @@
+pip install statsmodels
+pip install pandas numpy matplotlib scikit-learn mysql-connector-python
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+#prediction aand data visualization
+
+MySQL → Pandas → ML Model → Matplotlib → PNG → Flask Route → Browser
+pip install pandas numpy matplotlib scikit-learn mysql-connector-python

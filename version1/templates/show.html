@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Show Transactions</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef2f3;
+        }
+        .container {
+            width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background: #007bff;
+            color: white;
+        }
+        button {
+            margin-top: 10px;
+            padding: 8px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Income & Expense Details</h2>
+
+    <input type="email" id="email" placeholder="Enter Email">
+    <button onclick="loadData()">Load Data</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Type</th>
+                <th>Detail</th>
+                <th>Amount</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody id="data"></tbody>
+    </table>
+</div>
+
+<script>
+function loadData() {
+    const email = document.getElementById("email").value;
+
+    fetch(`http://127.0.0.1:5000/transactions/${email}`)
+        .then(res => res.json())
+        .then(data => {
+            let rows = "";
+            data.forEach(t => {
+                rows += `
+                    <tr>
+                        <td>${t.category}</td>
+                        <td>${t.detail}</td>
+                        <td>${t.amount}</td>
+                        <td>${t.date}</td>
+                    </tr>
+                `;
+            });
+            document.getElementById("data").innerHTML = rows;
+        });
+}
+</script>
+
+</body>
+</html>

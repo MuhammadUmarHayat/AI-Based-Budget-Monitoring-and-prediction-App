@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Income / Expense</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #253647;
+        }
+        .container {
+            width: 400px;
+            margin: 80px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        h2 { text-align: center; }
+        textarea, button {
+            width: 100%;
+            margin-top: 10px;
+            padding: 8px;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #218838;
+        }
+        #result { margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Add Income / Expense</h2>
+
+    <textarea id="text" rows="4"
+      placeholder="Example: I spent 500 on food and earned 2000 from freelancing"></textarea>
+
+    <button onclick="addTransaction()">Submit</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function addTransaction() {
+    const text = document.getElementById("text").value;
+
+    fetch("/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: text })
+    })
+    .then(res => res.json())
+    .then(data => {
+        let output = "<b>Saved Transactions:</b><br>";
+        data.forEach(t => {
+            output += `${t.category.toUpperCase()} - ${t.amount} (${t.detail})<br>`;
+        });
+        document.getElementById("result").innerHTML = output;
+    })
+    .catch(err => {
+        console.error(err);
+        document.getElementById("result").innerHTML = "Error saving transaction";
+    });
+}
+</script>
+
+</body>
+</html>

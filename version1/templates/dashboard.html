@@ -1,0 +1,52 @@
+<h2>📈 Financial Dashboard</h2>
+
+<canvas id="lineChart"></canvas>
+<canvas id="barChart"></canvas>
+<canvas id="pieChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+fetch('/chart-data')
+.then(res => res.json())
+.then(data => {
+
+    /* 1️⃣ Line Chart */
+    new Chart(document.getElementById('lineChart'), {
+        type: 'line',
+        data: {
+            labels: data.dates,
+            datasets: [
+                { label: 'Income', data: data.income },
+                { label: 'Expense', data: data.expense }
+            ]
+        }
+    });
+
+    /* 2️⃣ Bar Chart */
+    new Chart(document.getElementById('barChart'), {
+        type: 'bar',
+        data: {
+            labels: data.dates,
+            datasets: [
+                { label: 'Income', data: data.income },
+                { label: 'Expense', data: data.expense }
+            ]
+        }
+    });
+
+    /* 3️⃣ Pie Chart */
+    const totalIncome = data.income.reduce((a,b)=>a+b,0);
+    const totalExpense = data.expense.reduce((a,b)=>a+b,0);
+
+    new Chart(document.getElementById('pieChart'), {
+        type: 'pie',
+        data: {
+            labels: ['Income', 'Expense'],
+            datasets: [{
+                data: [totalIncome, totalExpense]
+            }]
+        }
+    });
+
+});
+</script>
